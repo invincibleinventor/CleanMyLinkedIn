@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CleanMyLinkedIn
 
-## Getting Started
+A Chrome extension that scores LinkedIn posts for content quality and filters out low-signal noise.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Signal Scoring** — Each post gets a 0-100 quality score based on content analysis
+- **Smart Filtering** — Dim, collapse, or hide posts below your threshold
+- **Category Detection** — Identifies job announcements, certificates, and milestones
+- **Category Filters** — Toggle visibility for specific post types
+- **TL;DR Summaries** — One-click summaries of long posts
+- **Learning System** — Adapts to your preferences based on feedback
+- **Rate Limiting** — Pause/resume scoring to manage API usage
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How It Works
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Local Heuristics (No API Required)
+Detects common low-signal patterns:
+- Broetry format (single-line sentences)
+- Emoji spam
+- Engagement bait ("Agree?", "Thoughts?")
+- Generic platitudes
+- Template announcements
+- Repetitive phrasing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Gemini API (Optional)
+Deeper content analysis with Google's Gemini 2.0 Flash for:
+- Context-aware quality assessment
+- Novel insight detection
+- Authenticity scoring
 
-## Learn More
+### Adaptive Learning
+The extension learns from your feedback:
+- 👍 on posts you like → boosts similar content
+- 👎 on misscored posts → adjusts future predictions
+- Patterns older than 14 days automatically decay
 
-To learn more about Next.js, take a look at the following resources:
+## Installation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clone this repository
+2. Open `chrome://extensions`
+3. Enable "Developer mode"
+4. Click "Load unpacked"
+5. Select the `cleanmylinkedin` folder
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configuration
 
-## Deploy on Vercel
+**Popup Controls:**
+- Enable/disable extension
+- Adjust signal threshold (0-100)
+- Choose filter mode (Dim / Collapse / Hide)
+- Toggle category filters
+- Pause/resume scoring
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Settings Page:**
+- Add Gemini API key (optional, free tier available)
+- Configure posts per batch before pause
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Get API Key (Optional)
+
+1. Visit [Google AI Studio](https://aistudio.google.com/apikey)
+2. Create a free API key
+3. Paste in extension settings
+
+The extension works without an API key using local heuristics only.
+
+## Tech Stack
+
+- Manifest V3
+- Chrome Storage API
+- Gemini 2.0 Flash API
+- Vanilla JS (no dependencies)
+
+## Privacy
+
+- All analysis happens client-side
+- API calls only to Google (if key provided)
+- No data collection or external tracking
+- API key stored locally, never shared
+
+## License
+
+MIT

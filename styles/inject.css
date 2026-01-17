@@ -1,0 +1,446 @@
+.cmli-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 0;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cmli-badge-top {
+    top: 8px;
+    right: 60px;
+    transform: none;
+}
+
+.cmli-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 221, 0, 0.4);
+}
+
+.cmli-badge.cmli-loading {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #333;
+}
+
+.cmli-badge.cmli-signal-high {
+    background: #0a0a0a;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.cmli-badge.cmli-signal-medium {
+    background: #0a0a0a;
+    border: 2px solid #ffdd00;
+    color: #ffdd00;
+    box-shadow: 0 0 10px rgba(255, 221, 0, 0.3);
+}
+
+.cmli-badge.cmli-signal-low {
+    background: #0a0a0a;
+    border: 2px solid #ff3333;
+    color: #ff3333;
+    box-shadow: 0 0 10px rgba(255, 51, 51, 0.3);
+}
+
+.cmli-score {
+    font-weight: 900;
+    font-size: 14px;
+}
+
+.cmli-label {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.cmli-category {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 0;
+    color: #000;
+    font-weight: 700;
+    background: #ffdd00;
+}
+
+.cmli-local-tag {
+    font-size: 9px;
+    padding: 2px 5px;
+    background: rgba(255, 221, 0, 0.2);
+    border-radius: 0;
+    color: #ffdd00;
+}
+
+.cmli-feedback-btns {
+    display: flex;
+    gap: 4px;
+    margin-left: 4px;
+}
+
+.cmli-feedback-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 221, 0, 0.3);
+    color: #888;
+    font-size: 12px;
+    padding: 2px 6px;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.2s;
+}
+
+.cmli-feedback-btn:hover {
+    background: rgba(255, 221, 0, 0.2);
+    color: #ffdd00;
+    border-color: #ffdd00;
+}
+
+.cmli-feedback-btn.active-good {
+    background: rgba(0, 255, 0, 0.2);
+    color: #00ff00;
+    border-color: #00ff00;
+}
+
+.cmli-feedback-btn.active-bad {
+    background: rgba(255, 51, 51, 0.2);
+    color: #ff3333;
+    border-color: #ff3333;
+}
+
+.cmli-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #333;
+    border-top-color: #ffdd00;
+    border-radius: 50%;
+    animation: cmli-spin 0.8s linear infinite;
+}
+
+@keyframes cmli-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.cmli-tooltip {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 280px;
+    padding: 16px;
+    background: #0a0a0a;
+    border: 2px solid #ffdd00;
+    border-radius: 0;
+    box-shadow: 0 0 30px rgba(255, 221, 0, 0.2);
+    z-index: 1000;
+    font-weight: 400;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+}
+
+.cmli-badge:hover .cmli-tooltip {
+    display: block;
+}
+
+.cmli-tooltip-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffdd00;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.cmli-tooltip-subtitle {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.cmli-tooltip-category {
+    font-size: 12px;
+    color: #ffdd00;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333;
+}
+
+.cmli-tooltip-reasons {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.cmli-reason {
+    padding: 2px 0;
+}
+
+.cmli-tooltip-note {
+    font-size: 10px;
+    color: #666;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #333;
+}
+
+.cmli-actions {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    margin: 8px 0;
+    align-items: center;
+}
+
+.cmli-btn {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+}
+
+.cmli-btn-summarize {
+    background: #ffdd00;
+    color: #000;
+    border: none;
+}
+
+.cmli-btn-summarize:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 221, 0, 0.5);
+}
+
+.cmli-summary {
+    margin: 12px 16px;
+    padding: 14px 16px;
+    background: #0a0a0a;
+    border: 2px solid #ffdd00;
+    border-radius: 0;
+    font-family: 'Courier New', monospace;
+}
+
+.cmli-summary.cmli-loading {
+    color: #888;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cmli-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #ffdd00;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.cmli-summary-close {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.cmli-summary-close:hover {
+    color: #ffdd00;
+}
+
+.cmli-summary-text {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.cmli-dimmed {
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
+    filter: grayscale(80%);
+}
+
+.cmli-dimmed:hover {
+    opacity: 1;
+    filter: none;
+}
+
+.cmli-collapsed,
+.cmli-hidden {
+    display: none !important;
+}
+
+.cmli-placeholder {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    margin: 8px 0;
+    background: #0a0a0a;
+    border: 2px dashed #333;
+    border-radius: 0;
+    font-family: 'Courier New', monospace;
+}
+
+.cmli-placeholder-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cmli-placeholder-icon {
+    font-size: 16px;
+}
+
+.cmli-placeholder-text {
+    color: #666;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.cmli-btn-expand {
+    padding: 6px 14px;
+    background: transparent;
+    border: 2px solid #ffdd00;
+    border-radius: 0;
+    color: #ffdd00;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+}
+
+.cmli-btn-expand:hover {
+    background: #ffdd00;
+    color: #000;
+}
+
+.cmli-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    padding: 12px 24px;
+    background: #0a0a0a;
+    border: 2px solid #ffdd00;
+    border-radius: 0;
+    color: #ffdd00;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 0 30px rgba(255, 221, 0, 0.3);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10000;
+}
+
+.cmli-toast-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.cmli-pause-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    font-family: 'Courier New', monospace;
+}
+
+.cmli-pause-content {
+    background: #0a0a0a;
+    border: 3px solid #ffdd00;
+    border-radius: 0;
+    padding: 32px 40px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(255, 221, 0, 0.3);
+    max-width: 360px;
+}
+
+.cmli-pause-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.cmli-pause-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffdd00;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.cmli-pause-subtitle {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.cmli-continue-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    background: #ffdd00;
+    color: #000;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+}
+
+.cmli-continue-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255, 221, 0, 0.5);
+}
+
+.cmli-stop-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    border: 2px solid #333;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    color: #666;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    font-family: 'Courier New', monospace;
+}
+
+.cmli-stop-btn:hover {
+    border-color: #ffdd00;
+    color: #ffdd00;
+}

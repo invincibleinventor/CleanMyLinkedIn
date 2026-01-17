@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanMyLinkedIn</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 340px;
+      font-family: 'Courier New', monospace;
+      background: #0a0a0a;
+      color: #ccc;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #ffdd00;
+    }
+
+    .header h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffdd00;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #333;
+      transition: 0.3s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: #666;
+      transition: 0.3s;
+    }
+
+    input:checked+.slider {
+      background: #ffdd00;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(20px);
+      background: #000;
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .label {
+      display: block;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .threshold-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .threshold-row input[type="range"] {
+      flex: 1;
+      height: 4px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #333;
+    }
+
+    .threshold-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: #ffdd00;
+      cursor: pointer;
+    }
+
+    .threshold-value {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      color: #ffdd00;
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 8px;
+      background: transparent;
+      border: 2px solid #333;
+      color: #666;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Courier New', monospace;
+    }
+
+    .mode-btn:hover {
+      border-color: #ffdd00;
+      color: #ffdd00;
+    }
+
+    .mode-btn.active {
+      background: #ffdd00;
+      border-color: #ffdd00;
+      color: #000;
+    }
+
+    .category-filters {
+      margin-top: 12px;
+      padding: 12px;
+      background: #111;
+      border: 1px solid #333;
+    }
+
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .category-title {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    .category-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    .category-row:last-child {
+      border-bottom: none;
+    }
+
+    .category-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .category-icon {
+      font-size: 14px;
+    }
+
+    .mini-toggle {
+      position: relative;
+      width: 36px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .mini-toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .mini-slider {
+      position: absolute;
+      inset: 0;
+      background: #333;
+      transition: 0.3s;
+    }
+
+    .mini-slider:before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      left: 3px;
+      bottom: 3px;
+      background: #666;
+      transition: 0.3s;
+    }
+
+    .mini-toggle input:checked+.mini-slider {
+      background: #ff3333;
+    }
+
+    .mini-toggle input:checked+.mini-slider:before {
+      transform: translateX(18px);
+      background: #fff;
+    }
+
+    .pause-status {
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #111;
+      border: 2px solid #333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pause-status.paused {
+      border-color: #ff3333;
+    }
+
+    .pause-status.active {
+      border-color: #00ff00;
+    }
+
+    .pause-label {
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .pause-label.paused {
+      color: #ff3333;
+    }
+
+    .pause-label.active {
+      color: #00ff00;
+    }
+
+    .pause-btn {
+      padding: 6px 12px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      transition: 0.2s;
+    }
+
+    .pause-btn.pause {
+      background: transparent;
+      border: 2px solid #ff3333;
+      color: #ff3333;
+    }
+
+    .pause-btn.resume {
+      background: #00ff00;
+      border: none;
+      color: #000;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 16px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: 'Courier New', monospace;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      background: #ffdd00;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 20px rgba(255, 221, 0, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #888;
+      border: 2px solid #333;
+    }
+
+    .btn-secondary:hover {
+      border-color: #ffdd00;
+      color: #ffdd00;
+    }
+
+    .batch-summary {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px;
+      background: #111;
+      border: 2px solid #ffdd00;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #aaa;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .batch-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #ffdd00;
+      text-transform: uppercase;
+    }
+
+    .batch-close {
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid #333;
+      font-size: 11px;
+    }
+
+    .footer a {
+      color: #888;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .footer a:hover {
+      color: #ffdd00;
+    }
+
+    .api-status {
+      color: #ff3333;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+
+    .api-status.connected {
+      color: #00ff00;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>CleanMyLinkedIn</h1>
+      <label class="toggle">
+        <input type="checkbox" id="enableToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div id="pauseStatus" class="pause-status active">
+      <span id="pauseLabel" class="pause-label active">// SCANNING</span>
+      <button id="pauseBtn" class="pause-btn pause">Pause</button>
+    </div>
+
+    <section class="section">
+      <label class="label">// Signal threshold</label>
+      <div class="threshold-row">
+        <input type="range" id="thresholdSlider" min="0" max="100" value="40">
+        <span id="thresholdValue" class="threshold-value">40</span>
+      </div>
+
+      <label class="label" style="margin-top: 12px;">// Filter mode</label>
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="dim">Dim</button>
+        <button class="mode-btn" data-mode="collapse">Collapse</button>
+        <button class="mode-btn" data-mode="hide">Hide</button>
+      </div>
+
+      <div class="category-filters">
+        <div class="category-header">
+          <span class="category-title">// Hide categories</span>
+        </div>
+        <div class="category-row">
+          <div class="category-info">
+            <span class="category-icon"></span>
+            <span>Job posts</span>
+          </div>
+          <label class="mini-toggle">
+            <input type="checkbox" id="hideJobs">
+            <span class="mini-slider"></span>
+          </label>
+        </div>
+        <div class="category-row">
+          <div class="category-info">
+            <span class="category-icon"></span>
+            <span>Certificates</span>
+          </div>
+          <label class="mini-toggle">
+            <input type="checkbox" id="hideCerts">
+            <span class="mini-slider"></span>
+          </label>
+        </div>
+        <div class="category-row">
+          <div class="category-info">
+            <span class="category-icon"></span>
+            <span>Milestones</span>
+          </div>
+          <label class="mini-toggle">
+            <input type="checkbox" id="hideMilestones">
+            <span class="mini-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="applyFilterBtn" class="btn btn-primary">Apply Filter</button>
+      <button id="batchSummarizeBtn" class="btn btn-secondary">Session Summary</button>
+    </section>
+
+    <div id="batchSummary" class="batch-summary"></div>
+
+    <footer class="footer">
+      <a href="#" id="openOptions">Settings</a>
+      <span id="apiStatus" class="api-status">Local only</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
